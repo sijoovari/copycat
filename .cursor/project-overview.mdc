@@ -1,3 +1,7 @@
+---
+alwaysApply: true
+---
+
 # Blog2 프로젝트 개요
 
 ## 📋 프로젝트 정보
@@ -5,6 +9,13 @@
 - **버전**: 0.1.0
 - **타입**: Next.js 웹 애플리케이션
 - **목적**: 블로그 플랫폼 (개발 초기 단계)
+
+## 필수 기억 요소
+- 컴포넌트를 만들 땐 항상 Shadcn MCP를 사용해줘
+- UI를 만들 때 테마를 하드코딩 하지 말고 공통 테마를 사용해줘.
+- 컴포넌트를 만들고 나면 /component-demo 페이지에 데모 디스플레이 해줘.
+- **페이지를 만들 때는 반드시 공통 컴포넌트를 사용해야 함** (`@/components`에서 import)
+- 공통 컴포넌트가 있는데 직접 구현하거나 다른 경로에서 import하지 마세요
 
 ## 🛠 기술 스택
 
@@ -33,9 +44,20 @@ blog2/
 │   ├── globals.css        # 전역 스타일
 │   ├── layout.tsx         # 루트 레이아웃
 │   ├── page.tsx          # 홈페이지
+│   ├── component-demo/   # 컴포넌트 데모 페이지
 │   └── favicon.ico       # 파비콘
+├── components/            # 공통 컴포넌트
+│   ├── index.ts          # 컴포넌트 인덱스 (모든 공통 컴포넌트 export)
+│   ├── README.md         # 컴포넌트 사용 가이드
+│   ├── blog-card.tsx     # 블로그 카드 컴포넌트
+│   └── ui/               # Shadcn UI 컴포넌트
+│       ├── card.tsx
+│       ├── badge.tsx
+│       └── button.tsx
 ├── lib/
 │   └── utils.ts          # 유틸리티 함수 (cn 함수)
+├── scripts/
+│   └── check-components.js # 컴포넌트 사용 체크 스크립트
 ├── public/               # 정적 파일
 ├── components.json       # shadcn/ui 설정
 ├── package.json         # 의존성 관리
@@ -52,6 +74,8 @@ blog2/
 ✅ shadcn/ui 컴포넌트 시스템 준비  
 ✅ ESLint 코드 품질 도구 설정  
 ✅ 기본 레이아웃 및 폰트 설정  
+✅ 공통 컴포넌트 시스템 구축  
+✅ 컴포넌트 사용 체크 도구 추가  
 
 ### 현재 페이지
 - **홈페이지**: Next.js 기본 템플릿 페이지
@@ -105,12 +129,41 @@ blog2/
    npx shadcn@latest add button card typography
    ```
 
+## 📦 공통 컴포넌트 시스템
+
+### 사용 규칙
+페이지를 만들 때는 **반드시** `@/components`에서 공통 컴포넌트를 import하여 사용해야 합니다:
+
+```tsx
+// ✅ 올바른 방법
+import { BlogCard, Button, Badge } from "@/components"
+
+// ❌ 잘못된 방법
+import { BlogCard } from "@/components/blog-card"  // 직접 경로 import 금지
+```
+
+### 사용 가능한 컴포넌트
+- `BlogCard`: 블로그 포스트 카드
+- `Card`, `CardHeader`, `CardContent`, `CardFooter`: 카드 컨테이너
+- `Button`: 버튼 컴포넌트
+- `Badge`: 뱃지 컴포넌트
+
+### 컴포넌트 체크
+프로젝트에서 공통 컴포넌트 사용 여부를 확인:
+
+```bash
+npm run check:components
+```
+
+자세한 내용은 `components/README.md`를 참고하세요.
+
 ## 📝 특이사항
 
 - **최신 기술 스택**: React 19, Next.js 16, Tailwind CSS 4 사용
 - **타입 안전성**: 완전한 TypeScript 환경
 - **모던 개발 환경**: ESLint, PostCSS 등 최신 도구 활용
 - **확장 가능한 구조**: shadcn/ui를 통한 컴포넌트 시스템 준비
+- **공통 컴포넌트 강제**: 모든 페이지에서 공통 컴포넌트 사용 필수
 
 ---
 
